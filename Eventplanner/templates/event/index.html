@@ -1,0 +1,25 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+{%load static %}
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Home Page</title>
+<link rel="stylesheet" href="{%static "css/main.css" %}"/>
+</head>
+
+<body>
+<h1>Home Page</h2>
+{% if user.is_authenticated %}
+Welcome to Evant Planner: {{user.username}}
+<li><a href="{% url 'user_logout' %}">Logout</a></li>
+<li><a href="{% url 'UploadVideo' %}">Upload</a></li>
+
+{%else%}
+<h3>you are not Login</h3>
+<li><a href="{% url 'register' %}">SignUp</a></li>
+<li><a href="{% url 'displayvideo' %}">Display Videos</a></li>
+<li><a href="{% url 'search_view' %}">Search_Video</a></li>
+<li><a href="{% url 'user_login' %}">Login</a></li>
+ {%endif%}
+</body>
+</html>

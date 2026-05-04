@@ -1,0 +1,29 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+{%load static%}
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Event Page</title>
+<link rel="stylesheet" href="{%static "css/main.css" %}"/>
+</head>
+
+<body>
+<h1> Video Upload</h1>
+{% if user.is_authenticated %}
+<ui>
+<li><a href="{% url 'index' %}">Home</a></li>
+<li><a href="{% url 'uploadvideo' %}">Upload</a></li>
+
+<li><a href="{% url 'user_logout' %}">Logout</a></li>
+{%else%}
+<li><a href="{% url 'user_login' %}">Login</a></li>
+
+<li><a href="{% url register' %}">SignUp</a></li>
+<img src="file:///C|/Users/Dammy/Desktop/53fe5a708d104760166bdbfc5554fc7c_1777221728959.mp4" />
+</ui>
+
+
+
+
+</body>
+</html>

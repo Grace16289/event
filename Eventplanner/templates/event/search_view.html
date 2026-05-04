@@ -1,0 +1,31 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+{%load static%}
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>SearchVideo</title>
+<link rel="stylesheet" href="{%static "css/main.css" %}"/>
+
+</head>
+
+<body>
+<h1>Search Video</h1>
+<form method="get">
+<input type="text" name="q" placeholder="search..."/>
+<button type="submit">search</button>
+</form>
+{% for event in results %}
+Video Name: 	<b>{{event.event_name}} <br /></b>
+Date of Event: 	<strong>{{event.event_date}} <br /></strong>
+Descriptin: 	<b>{{event.description}} <br /></b>
+Likes: 	<b>{{event.likes}} <br /></b>
+Views: 	<b>{{event.views}} <br /></b>
+
+<video width="640" controls>
+<source src="{{event.video.url}}" type="video/mp4">
+</video>
+{%empty%}
+<p>No result found</p>
+{%endfor%}
+</body>
+</html>
